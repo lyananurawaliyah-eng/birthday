@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise for Arista</title>
+    <link rel="stylesheet" href="bodybirthday.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<body>
+    <div class="main-container">
+        <!-- 1. Section Kue -->
+        <div id="cake-section" class="card animate__animated animate__fadeIn">
+            <div class="cake-container">
+                <div class="candle" id="candle" onclick="blowCandle()">
+                    <div class="flame" id="flame"></div>
+                </div>
+                <div class="cake">
+                    <div class="cream"></div>
+                    <!-- 3 Strawberry -->
+                    <div class="strawberry s1"></div>
+                    <div class="strawberry s2"></div>
+                    <div class="strawberry s3"></div>
+                </div>
+            </div>
+            <h2 id="instruction">Ketuk apinya untuk tiup lilin! 🎂</h2>
+            <h1 id="hbd-text" class="hidden animate__animated animate__zoomIn">SELAMAT ULANG TAHUN KE-16 ARISTA! 🥳</h1>
+            <button id="start-btn" class="btn-blue hidden" onclick="startSurprise()">Buka Surat ✨</button>
+        </div>
+
+        <!-- 2. Section Ucapan & Form Permohonan -->
+        <div id="message-section" class="card hidden animate__animated animate__fadeIn">
+            <div class="rose-decoration">🌹✨🌹</div>
+            <div class="long-text">
+                <h3>Dear Arista,</h3>
+                <p>Selamat ulang tahun yang ke-16!!!<br><br>
+                Heh Arista! Selamat ulang tahun ke-16 ya! 🥳 Ciee yang udah mau punya KTP sebentar lagi, siap-siap aja fotonya jelek wkwk. Doanya apa ya? Ya semoga makin sabar ngadepin aku, makin pinter, makin lancar rezekinya. Tetap jadi Arista yang asik dan jangan sombong-sombong! 🎉🔥Jangan kebanyakan begadang main ML, mending begadang mikirin masa depan (sama aku juga boleh 😜). Wish you all the best, pokoknya🚀✨</div>
+            
+            <div class="wish-container">
+                <p>kamu bisa tulis keinginanmu disini:</p>
+                <textarea id="user-wish" placeholder="Aku ingin..."></textarea>
+                <button onclick="sendWish()" class="btn-blue">Kirim Permohonan ✉️</button>
+            </div>
+
+            <audio id="birthday-song" loop>
+                <source src="AboutYou.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <!-- 3. Section Pertanyaan Hadiah -->
+        <div id="question-section" class="card hidden animate__animated animate__fadeIn">
+            <h1>Eitss, ada kado nih! 🎁</h1>
+            <p>Mau dapet kado spesial hari ini?</p>
+            <div class="btn-group">
+                <button id="yes-btn" class="btn-blue" onclick="goToGacha()">MAU!</button>
+                <button id="no-btn" class="btn-red">Gak</button>
+            </div>
+        </div>
+
+        <!-- 4. Section Gacha (Horizontal) -->
+        <div id="gift-section" class="card hidden">
+            <h1>Pilih Kotak Hadiahmu! 🎁</h1>
+            <div class="gift-container-horizontal">
+                <div class="gift-box" onclick="openGift()">🎁</div>
+                <div class="gift-box" onclick="openGift()">🎁</div>
+                <div class="gift-box" onclick="openGift()">🎁</div>
+            </div>
+        </div>
+
+        <!-- 5. Section Hasil Akhir -->
+        <div id="result-section" class="card hidden animate__animated animate__bounceIn">
+            <h1>SELAMAT! 🎉</h1>
+            <p>Kamu mendapatkan hadiah:</p>
+            <h2 class="prize-text">"PERGI JALAN-JALAN SAMA AKU!"</h2>
+            <p>Ga boleh nolak ya! 😜</p>
+            <div id="balloon-container"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="stylebirthday.js"></script>
+</body>
+</html>
